@@ -1,0 +1,1 @@
+Operation of the environment:  Moving data in/out, accessing services via AVD, etc.
