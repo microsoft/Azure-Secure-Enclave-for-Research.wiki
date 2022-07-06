@@ -22,7 +22,7 @@ To add a data set to the environment, an authorized person securely uploads it t
 
 Once the data set has been uploaded, an automation pipeline in [Azure Data Factory](https://azure.microsoft.com/services/data-factory/) takes the new data set and moves it from the externally-accessible storage location to a storage location which is only accessible by systems within the environment.
 
-From this internal location, the data set can be accessed for analysis using a number of methods including (mounting it via NFS)[https://docs.microsoft.com/azure/storage/blobs/network-file-system-protocol-support-how-to], (SMB)[https://docs.microsoft.com/azure/storage/files/files-smb-protocol] or by using azcopy or Azure Storage Explorer to copy it from the internal storage location to the analysis VM's for local use.
+From this internal location, the data set can be accessed for analysis using a number of methods including [mounting it via NFS](https://docs.microsoft.com/azure/storage/blobs/network-file-system-protocol-support-how-to), [SMB](https://docs.microsoft.com/azure/storage/files/files-smb-protocol) or by using azcopy or Azure Storage Explorer to copy it from the internal storage location to the analysis VM's for local use.
 
 Researchers who need to work with the data sets connect to them by using the Azure Virtual Desktop (AVD) service using one of the various client apps or any HTML5-compatible browser.  AVD will allow them to connect to systems they are authorized to use.  Access control is easily managed using standard Active Directory (or Azure Active Directory) groups as people come and go from a project.
 
