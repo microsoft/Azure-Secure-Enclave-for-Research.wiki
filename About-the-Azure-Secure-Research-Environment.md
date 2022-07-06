@@ -1,6 +1,6 @@
-About the Azure SRE
+This document is a discussion of the SRE architecture, its purpose, intended use cases and general operating model.  
 
-This document is a discussion of the SRE architecture, its purpose, intended use cases and general operating model.  For details on deploying and operating the SRE please see other pages in this wiki.
+For details on deploying and operating the SRE please see other pages in this wiki.
 
 # Target audience for the Secure Research Environment
 
