@@ -18,7 +18,8 @@ Specifically, the SRE uses these mechanisms to provide the necessary framework f
 
 Once the environment is deployed and the necessary VM's or other services are in place to analyze the data, the data set is introduced to the environment.
 
-To add a data set to the environment, an authorized person securely uploads it to a storage location in Azure.  There a number of ways to perform this upload including via (Azure Storage Explorer)[https://azure.microsoft.com/features/storage-explorer/], the (azcopy)[https://docs.microsoft.com/azure/storage/common/storage-ref-azcopy] tool, or the well-known (SFTP protocol([https://docs.microsoft.com/azure/storage/blobs/secure-file-transfer-protocol-support-how-to?tabs=azure-portal] (in preview).
+To add a data set to the environment, an authorized person securely uploads it to a storage location in Azure.  There a number of ways to perform this upload including via [Azure Storage Explorer](https://azure.microsoft.com/features/storage-explorer/), the [azcopy](https://docs.microsoft.com/azure/storage/common/storage-ref-azcopy) tool, or the well-known [SFTP protocol]
+(https://docs.microsoft.com/azure/storage/blobs/secure-file-transfer-protocol-support-how-to?tabs=azure-portal) (in preview).
 
 Once the data set has been uploaded, an automation pipeline in (Azure Data Factory)[https://azure.microsoft.com/services/data-factory/] takes the new data set and moves it from the externally-accessible storage location to a storage location which is only accessible by systems within the environment.
 
