@@ -8,3 +8,6 @@ Placeholder for implementation info - prerequisites, deployment considerations, 
 * Deployment procedure by using the Bicep templates directly via the Azure CLI or Powershell
 * Monitoring activity in the environment for security and compliance purposes
 
+## Post-Deployment Steps
+
+The AVD VM(s) use(s) AAD to sign in. In addition to adding users or groups to the Remote Desktop application group, the same users/groups will need to be added as Virtual Machine User Login role members on the VM or "access" resource group too.
