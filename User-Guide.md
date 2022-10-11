@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document is an introduction to using the environment from the point of view of various roles.  Since the environment is designed to be highly flexible with respect to the "how" of data analysis, it focuses on how to access the environment and on the mvoement of data in and out and how to access the environment.
+This document is an introduction to using the environment from the point of view of various roles.  Since the environment is designed to be highly flexible with respect to the "how" of data analysis, it focuses on how to access the environment and on the movement of data in and out.
 
 ---
 ## For Researchers and others using the SRE
@@ -13,11 +13,11 @@ The SRE is accessed using [Azure Virtual Desktop](https://azure.microsoft.com/en
 
 #### Clients
 
-The recommended (and easiest) way to access the SRE is to use this link [aka.ms/avdwebarm](https://aka.ms/avdwebarm) for the VD web client.  Any HTML5-capable web browser is supported.
+The recommended (and easiest) way to access the SRE is to use the AVD web client via this link [aka.ms/avdwebarm](https://aka.ms/avdwebarm).  Any HTML5-capable web browser is supported.
 
-There are also native Remote Desktop versions for [Windows](https://learn.microsoft.com/en-us/azure/virtual-desktop/user-documentation/connect-windows-7-10), [macOS](https://learn.microsoft.com/en-us/azure/virtual-desktop/user-documentation/connect-macos), [iOS](https://apps.apple.com/app/microsoft-remote-desktop/id1295203466?mt=12) and [Android](https://learn.microsoft.com/en-us/azure/virtual-desktop/user-documentation/connect-android).
+There are also native Remote Desktop versions for [Windows](https://learn.microsoft.com/azure/virtual-desktop/user-documentation/connect-windows-7-10), [macOS](https://learn.microsoft.com/azure/virtual-desktop/user-documentation/connect-macos), [iOS](https://apps.apple.com/app/microsoft-remote-desktop/id1295203466?mt=12) and [Android](https://learn.microsoft.com/azure/virtual-desktop/user-documentation/connect-android).
 
-Chromebook users can use the native Chrome browser or the Android Remote Desktop app.  
+Chromebook users are supported in two ways - either the HTML5 client via the included Chrome browser or installing the Android Remote Desktop app from the Play store.  
 
 Functionality may vary by client and also on the configuration of the AVD environment by its administrators.  For example, copy/paste into and out of an AVD session may be blocked for sensitive envirionments.
 
@@ -43,28 +43,14 @@ For the PI or the "Data Owner" roles, the primary tasks are related to maintaini
 
 The SRE has an external-facing Azure Storage Account as the ingress/egress point for data sets.  This is configured as blob (object) storage and data sets can be uploaded or downloaded using a variety of mechanisms including a REST API, the AzCopy CLI tool, the standard SFTP protocol (currently in preview) and Azure Storage Explorer.
 
-To add data to the environment, upload the file(s) to the container named "ingest" on the storage account which has external (public) access enabled.  Below are examples of this procedure using different tools.
+To add data to the environment, upload the file(s) to the container named "ingest" on the storage account which has external (public) access enabled.  One way to do this is by uysing the Azure Storage Explorer tool, a GUI client which is optimiezd for file transfers to and from Azure storage services.  It is available for Windows, Linux and MacOS as an open source project on GitHub at  [https://github.com/microsoft/AzureStorageExplorer/releases](https://github.com/microsoft/AzureStorageExplorer/releases).  To upload a data set to the storage account using Storage Explorer, follow the directions on [this page](https://learn.microsoft.com/azure/storage/blobs/quickstart-storage-explorer).
 
-### Uploading a data set using Azure Storage Explorer
+You can also transfer data to and from Azure storage accounts using [the Azcopy CLI tool](https://learn.microsoft.com/azure/storage/common/storage-ref-azcopy), [Powershell](https://learn.microsoft.com/azure/storage/blobs/storage-quickstart-blobs-powershell) or the [REST API](https://learn.microsoft.com/rest/api/storageservices/).
 
-Azure Storage Explorer is a small GUI client which is optimizd for file transfers to and from Azure storage services.  It is available for Windows, Linux and MacOS as an open source projexct via [GitHub](https://github.com/microsoft/AzureStorageExplorer/releases).
-
-In this example, the storage account is named `stb9e902bbe4e25141823d45` and the container is named `ingest`.  The file to be uploaded is named `5gb-0dataset.bin`.
-
-#### Step 1: Start Storage Explorer and locate the storage account
-
-Start up Storage Explorer.  If you are not already connected, click on the "Sign in with Azure..." button and log in with your organizational account.  Once you are connected, you should see a list of subscriptions under your user name on the left side.  Make sure the subscription with your SRE deployment is listed and the box is checked.  (*Check with your IT support team if you're not sure*)
-
-Once you've done that, click the topmost icon in the left side of the Storage Explorer Window (with the dots and bars), open the subscription and then find the storage account unde "storage accounts".
-
-#### Step 2: Use Storage Explorer to upload the file to the correct container
-
-Once you've found the storage account, click on it and then click on the "Containers" tab.  You should see a container named "ingest".  Click on that container and then click on the "Upload" button in the top toolbar.  This will open a file browser dialog.  Navigate to the file you want to upload and select it.  The file will be uploaded to the "ingest" container.
-
----
-
-## For Researchers and others using the environment to perform data analysis
+The upload location to introuce new data sets is a contaier which is named "ingest" by default.
 
 ---
 
 ## For Approvers
+
+(coming soon)
