@@ -1,5 +1,3 @@
-Draft content.
-
 # Deploying the SRE into your Azure Environment
 
 The easiest way to deploy the SRE into your environment is to use the "Depoy to Azure" button on the main page of this repo (mirrored below for your convenience).
