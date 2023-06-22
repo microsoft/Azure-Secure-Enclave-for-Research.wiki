@@ -147,7 +147,7 @@ If you are unsure then you can safely leave this screen alone.
 
 This page provides a summary of what you have selected on the other screen and performs validation checks to make sure that no required elements have been left blank or misconfigured.
 
-If you get a red X at the top of the screen then you will need to go back and correct the error.  The tab with the error on it willalso have a red X next to it - just click on the tab to jump back to that page and correct the error.
+If you get a red X at the top of the screen then you will need to go back and correct the error.  The tab with the error on it will also have a red X next to it - just click on the tab to jump back to that page and correct the error.
 
 ![Validation Error](https://github.com/hooverken/ARMPowershell/assets/70644066/8ac3d75d-b97d-45fb-8cec-8d6112b0bf77)
 
