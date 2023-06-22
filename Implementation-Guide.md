@@ -23,7 +23,7 @@ If the subscription you need is not in the list then the account you are logged 
 
 Choose the [Azure region](https://azure.microsoft.com/en-us/explore/global-infrastructure/geographies/#overview) you want from the drop-down.  There are 60+ Azure regions worldwide.
 
-In general, the best option is to select a region that is close to your location but not all services are avauilable in all regions.  
+In general, the best option is to select a region that is close to your location but not all services are available in all regions.  
 
 Check with your IT team to see if there are any restrictions on which regions you can use due to your org's policy, data residency requirements, data use agreement limitations, etc.
 
@@ -45,14 +45,14 @@ This is a label which indicates whether the new SRE instance is considered Produ
 
 *Default:  New*
 
-It is recommended that you create a new workspace for this instedad of using an existing one in order to separate the activity logging and othertelementry from this SRE from other Azure services managed by your organization.
+It is recommended that you create a new workspace for this instead of using an existing one in order to separate the activity logging and other telemetry from this SRE from other Azure services managed by your organization.
 
 Your IT team may require you to use an existing workspace, however.  If they do then you can select "Existing" and choose the workspace they want you to use from the drop-down.
 
 ---
 ## Configure Workspace Properties
 
-This is where you specify the name of the workspace and some more information about how it should be configured in your envirionment.
+This is where you specify the name of the workspace and some more information about how it should be configured in your environment.
 
 ### Workspace Name
 
@@ -65,7 +65,7 @@ For example, a workspace name of "ARLLAB" will result in resources named "**ARLL
 
 This is a number which is unique to this SRE instance.  It is appended to the names of the resources that are created.  If you have multiple SREs with the same name and environment identifier, each one should have a unique Instance Number.
 
-To continue the above example, if the "ARLLAB" team has more than one SRE, then the first SRE environment would be number 1, the second would be numbet 2, etc.
+To continue the above example, if the "ARLLAB" team has more than one SRE, then the first SRE environment would be number 1, the second would be number 2, etc.
 
 This is to make it easier to manage environments where multiple SRE's may exist for the same group with each one being used for a different project/purpose.
 
@@ -107,9 +107,9 @@ Secure access to the SRE is a key element of the design.  This screen is where y
 
 If you select "Yes" then a new Azure Virtual Desktop (AVD) instance will be created and configured to provide access to the SRE.  This is the recommended option in most cases
 
-If your IT team already uses AVD then work with them to set up the existiong environment to access the SRE.  If this is the case then select "No" and ask them to work with you to make the preferred application for accessing your SRE services available to you and your team.
+If your IT team already uses AVD then work with them to set up the existing environment to access the SRE.  If this is the case then select "No" and ask them to work with you to make the preferred application for accessing your SRE services available to you and your team.
 
-If you select "No" and your organization does not use AVD then you can use other methods such as [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) to to access virtual machines in your SRE environment.
+If you select "No" and your organization does not use AVD then you can use other methods such as [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) to access virtual machines in your SRE environment.
 
 **If you choose "Yes" then provide the following information:**
 
