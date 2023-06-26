@@ -39,7 +39,7 @@ This is a label which indicates whether the new SRE instance is considered Produ
 
 **If you're not sure which to choose** then just use "production".  There is no functional difference in the deployment based on this selection.
 
-> *It is a common practice in large IT environments to separate  systems which are in active use -- described as "production" -- from systems which are experimental, in testing or still being built (development).  This is to prevent accidental changes to production systems and to allow new features to be thoroughly tested before they are finalized and moved into production.*
+> *It is a common practice in large IT environments to separate  systems which are in active use -- described as "production" -- from systems which are experimental, in testing or are being modified to add or change features (development).  This is to prevent accidental changes to production systems and to allow new features to be thoroughly tested before they are finalized and moved into production.*
 
 ### Diagnostic Logging
 
@@ -47,7 +47,7 @@ This is a label which indicates whether the new SRE instance is considered Produ
 
 It is recommended that you create a new workspace for this instead of using an existing one in order to separate the activity logging and other telemetry from this SRE from other Azure services managed by your organization.
 
-Your IT team may require you to use an existing workspace, however.  If they do then you can select "Existing" and choose the workspace they want you to use from the drop-down.
+Your IT team may require you to use an existing workspace.  If they do then you can select "Existing" and choose the workspace they want you to use from the drop-down.
 
 ---
 ## Configure Workspace Properties
@@ -105,18 +105,16 @@ Secure access to the SRE is a key element of the design.  This screen is where y
 *Default:  No*<br>
 **Recommended:  Yes (if your organization does not use AVD)**
 
-If you select "Yes" then a new Azure Virtual Desktop (AVD) instance will be created and configured to provide access to the SRE.  This is the recommended option in most cases
+If you select "Yes" then a new Azure Virtual Desktop Host Pool and Application Group will be created and configured to provide access to the SRE.  This is the recommended option in most cases
 
-If your IT team already uses AVD then work with them to set up the existing environment to access the SRE.  If this is the case then select "No" and ask them to work with you to make the preferred application for accessing your SRE services available to you and your team.
-
-If you select "No" and your organization does not use AVD then you can use other methods such as [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) to access virtual machines in your SRE environment.
+If your IT team already uses AVD then you should select "No" and ask them to work with you to make the preferred application for accessing your SRE services available to you and your team.  If you select "No" and your organization does *not* use AVD then you can use other methods such as [Azure Bastion](https://learn.microsoft.com/azure/bastion/bastion-overview) to access virtual machines in your SRE environment.
 
 **If you choose "Yes" then provide the following information:**
 
-* **Number of Instances**: The default of 1 is sufficient, but you can choose more for redundancy or if numerous people will be accessing the SRE.  More than one user can use an instance at the same time so you don't need 1 instance per user.
-* **Password**: An account called `AzureUser` will be created on each instance.  This is the password that SRE users will use with that account as a gateway to your SRE.  Keep this secure!
+* **Number of Instances**: This is the number of virtual machines that will be available for users to connect with.  The default of 1 is sufficient, but having more than one will provide redundancy and also allow more users to simultaneously use the SRE.  More than one user can use an instance at the same time, however, so you don't need 1 instance per user.
+* **Password**: An account called `AzureUser` will be created on each instance.  This is where you enter the password that SRE users will use with that account as a gateway to your SRE.  Keep this secure!
 * **Confirm Password**:  Enter the password again to confirm it.
-* **Session Host Size**:  **The default (D2as_V4) is fine for most cases.**  If you have a large number of users then you may want to choose a larger size.  Consult your local IT team for guidance.
+* **Session Host Size**:  **The default (D2as_V4) is fine for most cases.**  If you have a large number of users then you may want to choose a larger size or, optionally, use more instances (see first bullet above).  Consult your local IT team for guidance.
 
 ---
 ## Data Automation Configuration 
